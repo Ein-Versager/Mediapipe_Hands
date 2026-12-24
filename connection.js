@@ -2,11 +2,16 @@ import{
     HandLandmarker,
     FilesetResolver,
     DrawingUtils
+
  } from"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0";
 
 import{ 
     rozpoznajGest 
 } from "./gestures.js";
+
+import{
+    t
+} from "./i18n.js";
 
 let ostatniGest = null;
 
@@ -21,7 +26,7 @@ const vision = await FilesetResolver.forVisionTasks(
 const handLandmarker = await HandLandmarker.createFromOptions(vision,{
     baseOptions:{
         modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-        delegate: "GPU" //Jeśli nie działa to zmień na "CPU", jeśli nadal nie działa to nwm xD
+        delegate: "GPU" //Jeśli nie działa to zmień na "CPU" = change to 'CPU' if the site doesn't work
     },
     runningMode: "VIDEO",
     numHands: 2
@@ -88,7 +93,7 @@ navigator.mediaDevices.getUserMedia({video: true, audio: false})
         const etykieta = ostatniGest ?? "pokaż gest!";
         ctx.font = "bold 48px Arial";
         ctx.fillStyle = "#ffffffcc";
-        ctx.fillText(etykieta, 20, 60);
+        ctx.fillText(t(etykieta), 20, 60);
     }
     ctx.restore();
     requestAnimationFrame(petla);
