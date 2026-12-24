@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kamień papier nożyce</title>
+  <title>MediaPipe Game</title>
   <link rel="icon" href="data:,">
   <style>
-* {
+    *{
       box-sizing: border-box;
     }
 
-    body {
+    body{
       margin: 0;
       min-height: 100vh;
       padding: 24px;
@@ -26,7 +26,21 @@
       color-scheme: dark;
     }
 
-    .scena {
+    #kamera{
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #canvas{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scena{
       position: relative;
       width: 640px;
       max-width: 100%;
@@ -35,21 +49,8 @@
       background-color: #000000;
     }
 
-    #kamera {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
 
-    #canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .panel {
+    .panel{
       width: 420px;
       max-width: 100%;
       padding: 32px 24px;
@@ -61,37 +62,37 @@
       border-radius: 2px;
     }
 
-    h1, h3, h4, p {
-      margin: 0;
 
-    }
-
-    h1 {
-      order: -1;
-      font-size: 29px;
-      color: #60cafb;
-    }
-
-
-    #info {
+    #info{
       font-size: 16px;
       color: #9aa0b5;
     }
 
-    #licznik {
+    #licznik{
       min-height: 80px;
       font-size: 32px;
       line-height: 80px;
       color: #201a7a;
     }
 
-    #tekst {
+    #tekst{
       display: flex;
       justify-content: center;
       gap: 12px;
     }
 
-    button {
+     h1, h3, h4, p{
+      margin: 0;
+
+    }
+
+    h1{
+      order: -1;
+      font-size: 29px;
+      color: #59c2f4;
+    }
+
+    button{
       padding: 12px 24px;
       font-size: 16px;
       color: #12141c;
@@ -101,32 +102,23 @@
       cursor: pointer;
     }
 
-    button:hover {
+    button:hover{
       background-color: #4cabd4;
       border-color: #9be0fd;
     }
 
-    button:focus-visible {
-      outline: 3px solid #e8eaf2;
-      outline-offset: 3px;
-    }
 
-    button:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-
-    #guzik-reset {
+    #guzik-reset{
       color: #e8eaf2;
       background-color: transparent;
       border-color: #2e3345;
     }
 
-    #guzik-reset:hover {
+    #guzik-reset:hover{
       background-color: #262b3b;
     }
     
-    #jezyk {
+    #jezyk{
       align-self: center;
       padding: 8px 12px;
       font-size: 16px;
@@ -145,13 +137,15 @@
   </div>
 
   <main class="panel">
-    <h1>Kamień papier nożyce</h1>
-    <h3 id="info">Pokaż kamień, papier lub nożyce ręką, zanim licznik się skończy :p</h3>
+    <h1 data-i18n="title">Kamień papier nożyce</h1>
+    <h3 id="info" data-i18n="intro">Pokaż kamień, papier lub nożyce ręką, zanim licznik się skończy :p</h3>
     <span id="licznik"></span>
-    <h4 id="tekst"><button id="guzik">Zacząć?</button></h4>
+    <h4 id="tekst"><button id="guzik" data-i18n="start">Zacząć?</button></h4>
     <select id="jezyk" aria-label="Język">
       <option value="pl">PL</option>
       <option value="en">ENG</option>
+      <option value="de">DE</option>
+      <option value="ru">RU</option>
     </select>
   </main>
 
