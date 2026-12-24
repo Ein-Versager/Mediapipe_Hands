@@ -27,6 +27,7 @@ function pokazTeksty() {
 }
 
 function ktoWygral(gracz, komp){
+
   if(gracz == komp){ 
     return "remis";
   }
@@ -53,7 +54,6 @@ async function zagrajRunde() {
     licznik.textContent = String(i);
     await czekaj(1000);
   }
-  
   licznik.textContent = "0";
   const gestGracza = pobierzOstatniGest();
   const gestKomputera = opcje[Math.floor(Math.random() * opcje.length)];
@@ -70,6 +70,7 @@ async function zagrajRunde() {
       .replace("{komp}", t(gestKomputera))
       .replace("{wynik}", t(rezultat));
   }
+
   tekst.innerHTML = `<button id="guzik-dalej" data-i18n="next"></button><button id="guzik-reset" data-i18n="reset"></button>`;
   przetlumacz();
   pokazTeksty();
