@@ -1,10 +1,7 @@
 export function rozpoznajGest(punkty) {
     const wymaganePunkty = [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20];
-    if (!Array.isArray(punkty) || punkty.length < 21
-        || !wymaganePunkty.every((indeks) => punkty[indeks]
-            && Number.isFinite(punkty[indeks].x)
-            && Number.isFinite(punkty[indeks].y))) {
-        throw new TypeError("Nieprawidlowe punkty dloni.");
+    if (!Array.isArray(punkty) || punkty.length < 21 || !wymaganePunkty.every((indeks) => punkty[indeks] && Number.isFinite(punkty[indeks].x) && Number.isFinite(punkty[indeks].y))){
+        throw new TypeError("Złe dane, musi być x i y dla punktów dloni");
     }
 
     const palceOtwarte = [
