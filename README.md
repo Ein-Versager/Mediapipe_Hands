@@ -1,15 +1,19 @@
-# MediaPipe_Hands
+# Rock, Paper, Scissors with MediaPipe
+A Rock, Paper, Scissors game played in a web browser, where you compete against the computer by showing hand gestures to your camera. This program was created for educational purposes.
 
-This is a small extracurricular project based on MediaPipe Hand Landmarker, powered by machine learning, featuring a basic Rock-Paper-Scissors game against a random computer choice. It was created solely for personal educational purposes and is still in slow, ongoing development.
+### What does it contain?
+- Hand tracking via MediaPipe Hand Landmarker
+- Score counter
+- Translations in Russian, German, Polish and English
 
-## What's next?
+### Running
+You need a camera and an internet connection (MediaPipe is loaded online).
 
-Planned features:
-- Adding website styling.
-- Adding English language support.
-- Improving gesture detection so it is smoother.
-- Adjusting the on-screen label so it does not cover half of the camera view.
+Download the files into a single directory, then start a local server in that directory (e.g., by running `python3 -m http.server 8000` in your terminal). To open the game, enter `http://localhost:8000/template.html` into your web browser. The page will ask for access to your camera, which it needs to work correctly.
 
-## Download
+### Learning
+This project taught me a great deal, from connecting a camera to a webpage and implementing gesture detection to searching technical documentation for solutions. Along the way, I also wrote about 200 lines of private notes and many practice files covering arrow functions, promises, method chaining and more. Due to my own laziness, the project took me a month, although an average person should need no more than a few days, or a week at most.
 
-Download the four core files into a single directory, start a local server (for example, `python3 -m http.server 8000` in your terminal), and open the project in a browser. A local server is required because some browsers block files loaded directly from disk due to Same-Origin Policy / CORS restrictions. After opening `template.html`, the page will ask for camera access. The app keeps track of the last detected gesture and can sometimes get stuck on it, which I plan to fix later.
+### AI
+I used the Claude Sonnet 5.6 model to help create CSS styles, handle translations and debug more complex code.
+The code responsible for hand tracking and gesture recognition is my own work, based on documentation and projects by other creators. I plan to add translations to my other websites too, as this was one of the more challenging things to figure out.
