@@ -23,4 +23,4 @@ Built over about a month while learning how to integrate camera input, gesture d
 
 ### AI
 I used the Claude Sonnet 5.6 model to help create CSS styles, handle translations and debug more complex code.
-The code responsible for hand tracking and gesture recognition is my own work, based on documentation and projects by other creators. I plan to add translations to my other websites too, as this was one of the more challenging things to figure out.
+The code responsible for hand tracking and gesture recognition is my own work, based on documentation and projects by other creators.
