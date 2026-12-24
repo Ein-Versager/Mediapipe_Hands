@@ -1,4 +1,10 @@
-import { pobierzOstatniGest } from "./connection.js";
+import{
+  pobierzOstatniGest
+} from "./connection.js";
+
+import{
+  t, przetlumacz
+} from "./i18n.js";
 
 const guzik = document.getElementById("guzik");
 const info = document.getElementById("info");
@@ -11,63 +17,75 @@ document.getElementById("tekst").parentElement.prepend(punktyEl);
 let wynikGracza = 0;
 let wynikKomputera = 0;
 const opcje = ["kamien", "papier", "nożyce"];
+let komunikat = () => t("intro");
 
-function renderWynik() {
-  punktyEl.textContent = `Wynik: Ty ${wynikGracza} — ${wynikKomputera} Komputer`;
+function pokazTeksty() {
+  info.textContent = komunikat();
+  punktyEl.textContent = t("score")
+    .replace("{ty}", wynikGracza)
+    .replace("{komp}", wynikKomputera);
 }
 
-function ktoWygral(gracz, komp) {
-  if (gracz === komp) return "remis";
-  if (
-    (gracz === "kamien" && komp === "nożyce") ||
-    (gracz === "papier" && komp === "kamien") ||
-    (gracz === "nożyce" && komp === "papier")
-  ) {
-    return "gracz";
+function ktoWygral(gracz, komp){
+  if(gracz == komp){ 
+    return "remis";
   }
+
+  if((gracz == "kamien" && komp == "nożyce") || (gracz == "papier" && komp == "kamien") || (gracz == "nożyce" && komp == "papier")){
+  return "gracz";
+  }
+  
+  else{
   return "komputer";
+  }
 }
 
-function czekaj(ms) {
+function czekaj(ms){
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function zagrajRunde() {
   guzik.disabled = true;
-  info.textContent = "Gra zaczyna się za...";
+  komunikat = () => t("countdown");
+  pokazTeksty();
 
   for (let i = 3; i >= 1; i--) {
     licznik.textContent = String(i);
     await czekaj(1000);
   }
+  
   licznik.textContent = "0";
-
   const gestGracza = pobierzOstatniGest();
   const gestKomputera = opcje[Math.floor(Math.random() * opcje.length)];
 
-  if (!gestGracza) {
-    info.textContent = `Nie wykryto gestu (komputer: ${gestKomputera}).`;
+  if(!gestGracza){
+    komunikat = () => t("noGesture").replace("{komp}", t(gestKomputera));
   } else {
     const rezultat = ktoWygral(gestGracza, gestKomputera);
-    if (rezultat === "gracz") wynikGracza++;
-    if (rezultat === "komputer") wynikKomputera++;
+    if (rezultat == "gracz") wynikGracza++;
+    if (rezultat == "komputer") wynikKomputera++;
 
-    info.textContent = `Ty: ${gestGracza} | Komputer: ${gestKomputera} → ${rezultat}`;
+    komunikat = () => t("round")
+      .replace("{ty}", t(gestGracza))
+      .replace("{komp}", t(gestKomputera))
+      .replace("{wynik}", t(rezultat));
   }
-
-  renderWynik();
-  tekst.innerHTML = `<button id="guzik-dalej">Następna runda</button><button id="guzik-reset">Reset</button>`;
+  tekst.innerHTML = `<button id="guzik-dalej" data-i18n="next"></button><button id="guzik-reset" data-i18n="reset"></button>`;
+  przetlumacz();
+  pokazTeksty();
   document.getElementById("guzik-dalej").onclick = zagrajRunde;
   document.getElementById("guzik-reset").onclick = () => {
     wynikGracza = 0;
     wynikKomputera = 0;
-    renderWynik();
-    info.textContent = "Pokaż kamień, papier lub nożyce ręką, zanim licznik się skończy :p";
+    komunikat = () => t("intro");
     licznik.textContent = "";
-    tekst.innerHTML = `<button id="guzik">Zacząć?</button>`;
+    tekst.innerHTML = `<button id="guzik" data-i18n="start"></button>`;
+    przetlumacz();
+    pokazTeksty();
     document.getElementById("guzik").onclick = zagrajRunde;
   };
 }
 
-renderWynik();
+document.getElementById("jezyk").addEventListener("change", pokazTeksty);
+pokazTeksty();
 guzik.onclick = zagrajRunde;
