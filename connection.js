@@ -1,11 +1,12 @@
-import { 
+import{ 
     HandLandmarker,
     FilesetResolver,
     DrawingUtils
-
  } from"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0";
 
-import { rozpoznajGest } from "./gestures.js";
+import{ 
+    rozpoznajGest 
+} from "./gestures.js";
 
 let ostatniGest = null;
 
@@ -17,23 +18,20 @@ const blokKamery = document.getElementById('kamera');
 const vision = await FilesetResolver.forVisionTasks(
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/wasm"
 );
-const handLandmarker = await HandLandmarker.createFromOptions(vision, {
+const handLandmarker = await HandLandmarker.createFromOptions(vision,{
     baseOptions:{
         modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-        delegate: "GPU" //Jeśli błąd to tu CPU, jeśli też nie działa to trzeba to coś trzecie xD
+        delegate: "GPU" //Jeśli nie działa to zmień na "CPU", jeśli nadal nie działa to nwm xD
     },
-
     runningMode: "VIDEO",
-
-    numHands: 1
+    numHands: 2
 });
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 const drawingUtils = new DrawingUtils(ctx);
 
-function Strumyk(stream)
-{
+function Strumyk(stream){
     blokKamery.srcObject = stream;
 }
 
@@ -57,25 +55,23 @@ navigator.mediaDevices.getUserMedia({video: true, audio: false})
         for (const landmarks of wynik.landmarks)
         {
             ctx.save();
-            ctx.shadowColor = "rgba(56, 189, 248, 0.55)";
+            ctx.shadowColor = "#38bdf88c";
             ctx.shadowBlur = 8;
 
             const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            grad.addColorStop(0, "rgba(125, 211, 252, 0.85)");
-            grad.addColorStop(1, "rgba(167, 139, 250, 0.85)");
+            grad.addColorStop(0, "#7dd3fcd9");
+            grad.addColorStop(1, "#a78bfad9");
 
             drawingUtils.drawConnectors(
                 landmarks,
-                HandLandmarker.HAND_CONNECTIONS,
-                {
+                HandLandmarker.HAND_CONNECTIONS,{
                     color: grad,
                     lineWidth: 2
-                }
-            );
+                });
 
             ctx.shadowBlur = 0;
             drawingUtils.drawLandmarks(landmarks, {
-                color: "rgba(15, 23, 42, 0.9)",
+                color: "#0f172ae6",
                 fillColor: "#f8fafc",
                 lineWidth: 1.25,
                 radius: 2.6
@@ -84,17 +80,16 @@ navigator.mediaDevices.getUserMedia({video: true, audio: false})
         }
         const gest = rozpoznajGest(wynik.landmarks[0]);
 
-        if (gest) {
+        if(gest){
             ostatniGest = gest;
             console.log("Rozpoznany gest:", ostatniGest);
         }
 
         const etykieta = ostatniGest ?? "pokaż gest!";
         ctx.font = "bold 48px Arial";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.fillStyle = "#ffffffcc";
         ctx.fillText(etykieta, 20, 60);
     }
- 
     ctx.restore();
     requestAnimationFrame(petla);
 }
